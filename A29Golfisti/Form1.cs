@@ -1,4 +1,4 @@
-using MySql.Data.MySqlClient;
+﻿using MySql.Data.MySqlClient;
 using System.Security.Cryptography.X509Certificates;
 
 namespace A29Golfisti
@@ -11,7 +11,7 @@ namespace A29Golfisti
             InitializeComponent();
             comboBox2.SelectedIndex = 0;
 
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -40,7 +40,7 @@ namespace A29Golfisti
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -51,7 +51,7 @@ namespace A29Golfisti
                 string adresa;
                 int gradid;
                 string email;
-                int telefon;
+                string telefon;
                 string select = "SELECT igracid,ime,prezime,adresa, gradid, email, telefon  FROM igrac";
                 MySqlCommand cmd = new MySqlCommand(select, conn);
                 MySqlDataReader dr = cmd.ExecuteReader();
@@ -63,7 +63,7 @@ namespace A29Golfisti
                     adresa = Convert.ToString(dr["adresa"]);
                     gradid = Convert.ToInt32(dr["gradid"]);
                     email = Convert.ToString(dr["email"]);
-                    telefon = Convert.ToInt32(dr["telefon"]);
+                    telefon = Convert.ToString(dr["telefon"]);
 
                     listBox1.Items.Add($"{id,-25} {ime,-25} {prezime,-30} {adresa,-35} {gradid,-15} {email,-37} {telefon,-15}");
 
@@ -81,7 +81,7 @@ namespace A29Golfisti
         public string Join(int id)
         {
             string gradstr = "";
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -121,7 +121,7 @@ namespace A29Golfisti
             int id = Convert.ToInt32(delovi[0]);
             string grad = Join(id);
 
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -139,7 +139,7 @@ namespace A29Golfisti
                     string adresa = Convert.ToString(dr["adresa"]);
 
                     string email = Convert.ToString(dr["email"]);
-                    int telefon = Convert.ToInt32(dr["telefon"]);
+                    string telefon = Convert.ToString(dr["telefon"]);
 
 
                     comboBox1.Text = id.ToString();
@@ -183,7 +183,7 @@ namespace A29Golfisti
             textBox3.ReadOnly = false;
             textBox4.ReadOnly = false;
             textBox5.ReadOnly = false;
-            label15.Text = "Unesite podatke o novom igracu";
+            label15.Text = "Unesite podatke o novom igraču";
             comboBox1.Enabled = false;
             comboBox1.SelectedIndex = -1;
             button3.Visible = true;
@@ -197,7 +197,7 @@ namespace A29Golfisti
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (comboBox1.SelectedIndex == -1) return;
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -215,7 +215,7 @@ namespace A29Golfisti
                     string adresa = Convert.ToString(dr["adresa"]);
 
                     string email = Convert.ToString(dr["email"]);
-                    int telefon = Convert.ToInt32(dr["telefon"]);
+                    string telefon = Convert.ToString(dr["telefon"]);
 
 
                     comboBox1.Text = id.ToString();
@@ -243,7 +243,7 @@ namespace A29Golfisti
 
         public void grad()
         {
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             conn.Open();
             try
@@ -274,7 +274,7 @@ namespace A29Golfisti
 
         private void button3_Click(object sender, EventArgs e)
         {
-            string konekcija = "server=localhost;user=root;password=;database=golfistidb;";
+            string konekcija = "server=localhost;user=root;password=;database=golfistidatabase;";
             MySqlConnection conn = new MySqlConnection(konekcija);
             if (textBox1.Text != "" && textBox2.Text != "" && textBox3.Text != "" && textBox4.Text != "" && textBox5.Text != "" && comboBox2.SelectedIndex != 0)
             {
@@ -290,10 +290,11 @@ namespace A29Golfisti
                     cmd.Parameters.AddWithValue("@email", textBox5.Text);
                     cmd.Parameters.AddWithValue("@telefon", textBox4.Text);
                     int p = cmd.ExecuteNonQuery();
-                    if (p > 0) {
+                    if (p > 0)
+                    {
                         listBox1.Items.Clear();
-                        Form1_Load(sender,e);
-                    MessageBox.Show($"Igrac uspesno dodat");
+                        Form1_Load(sender, e);
+                        MessageBox.Show($"Igrač uspešno dodat!");
                     }
 
 
@@ -320,11 +321,30 @@ namespace A29Golfisti
             textBox3.ReadOnly = false;
             textBox4.ReadOnly = false;
             textBox5.ReadOnly = false;
-            label15.Text = "Podaci selektovanog igraca";
-            comboBox1.Enabled = false;
+            label15.Text = "Podaci selektovanog igrača";
+            comboBox1.Enabled = true;
             comboBox1.SelectedIndex = -1;
             button3.Visible = false;
             button2.Visible = false;
+        }
+
+        private void label19_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void label18_Click(object sender, EventArgs e)
+        {
+            Oaplikaciji oap = new Oaplikaciji();
+            this.Hide();
+            oap.Show();
+        }
+
+        private void label17_Click(object sender, EventArgs e)
+        {
+            Analiza analiza = new Analiza();
+            this.Hide();
+            analiza.Show();
         }
     }
 }

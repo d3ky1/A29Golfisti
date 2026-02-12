@@ -54,12 +54,16 @@
             textBox4 = new TextBox();
             button2 = new Button();
             button3 = new Button();
+            label16 = new Label();
+            label17 = new Label();
+            label18 = new Label();
+            label19 = new Label();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(34, 78);
+            label1.Location = new Point(44, 113);
             label1.Name = "label1";
             label1.Size = new Size(30, 15);
             label1.TabIndex = 0;
@@ -68,7 +72,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(37, 119);
+            label2.Location = new Point(47, 154);
             label2.Name = "label2";
             label2.Size = new Size(27, 15);
             label2.TabIndex = 1;
@@ -77,7 +81,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(34, 171);
+            label3.Location = new Point(44, 206);
             label3.Name = "label3";
             label3.Size = new Size(49, 15);
             label3.TabIndex = 2;
@@ -86,7 +90,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(37, 215);
+            label4.Location = new Point(47, 250);
             label4.Name = "label4";
             label4.Size = new Size(43, 15);
             label4.TabIndex = 3;
@@ -95,7 +99,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(39, 254);
+            label5.Location = new Point(49, 289);
             label5.Name = "label5";
             label5.Size = new Size(32, 15);
             label5.TabIndex = 4;
@@ -104,7 +108,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(39, 292);
+            label6.Location = new Point(49, 327);
             label6.Name = "label6";
             label6.Size = new Size(30, 15);
             label6.TabIndex = 5;
@@ -113,7 +117,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(37, 344);
+            label7.Location = new Point(47, 379);
             label7.Name = "label7";
             label7.Size = new Size(46, 15);
             label7.TabIndex = 6;
@@ -122,7 +126,7 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(102, 70);
+            comboBox1.Location = new Point(112, 105);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(118, 23);
             comboBox1.TabIndex = 7;
@@ -130,28 +134,28 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(102, 111);
+            textBox1.Location = new Point(112, 146);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(118, 23);
             textBox1.TabIndex = 8;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(102, 163);
+            textBox2.Location = new Point(112, 198);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(118, 23);
             textBox2.TabIndex = 9;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(102, 207);
+            textBox3.Location = new Point(112, 242);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(118, 23);
             textBox3.TabIndex = 10;
             // 
             // textBox5
             // 
-            textBox5.Location = new Point(102, 289);
+            textBox5.Location = new Point(112, 324);
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(118, 23);
             textBox5.TabIndex = 12;
@@ -160,7 +164,7 @@
             // 
             comboBox2.FormattingEnabled = true;
             comboBox2.Items.AddRange(new object[] { "Izaberite grad..." });
-            comboBox2.Location = new Point(102, 251);
+            comboBox2.Location = new Point(112, 286);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(118, 23);
             comboBox2.TabIndex = 14;
@@ -251,15 +255,15 @@
             // 
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label15.Location = new Point(61, 32);
+            label15.Location = new Point(71, 67);
             label15.Name = "label15";
             label15.Size = new Size(193, 20);
             label15.TabIndex = 25;
-            label15.Text = "Podaci selektovanog igraca:";
+            label15.Text = "Podaci selektovanog igrača:";
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(102, 341);
+            textBox4.Location = new Point(112, 376);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(118, 23);
             textBox4.TabIndex = 26;
@@ -284,11 +288,54 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Location = new Point(12, 9);
+            label16.Name = "label16";
+            label16.Size = new Size(108, 15);
+            label16.TabIndex = 29;
+            label16.Text = "Unesi novog igrača";
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Location = new Point(135, 9);
+            label17.Name = "label17";
+            label17.Size = new Size(45, 15);
+            label17.TabIndex = 30;
+            label17.Text = "Analiza";
+            label17.Click += label17_Click;
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Location = new Point(199, 9);
+            label18.Name = "label18";
+            label18.Size = new Size(65, 15);
+            label18.TabIndex = 31;
+            label18.Text = "O aplikaciji";
+            label18.Click += label18_Click;
+            // 
+            // label19
+            // 
+            label19.AutoSize = true;
+            label19.Location = new Point(282, 9);
+            label19.Name = "label19";
+            label19.Size = new Size(29, 15);
+            label19.TabIndex = 32;
+            label19.Text = "Izlaz";
+            label19.Click += label19_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1031, 452);
+            Controls.Add(label19);
+            Controls.Add(label18);
+            Controls.Add(label17);
+            Controls.Add(label16);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(textBox4);
@@ -316,7 +363,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Upis novih igrača";
             Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
@@ -350,5 +397,9 @@
         private TextBox textBox4;
         private Button button2;
         private Button button3;
+        private Label label16;
+        private Label label17;
+        private Label label18;
+        private Label label19;
     }
 }
